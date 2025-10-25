@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="fragments/head :: head"></div>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<!-- Contenedor principal -->
+<div class="container my-5">
+
+    <!-- Encabezado -->
+    <section class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-warning">Sobre nosotros</h1>
+        <p class="lead text-muted mt-3 mx-auto" style="max-width: 700px;">
+            Somos un equipo de estudiantes dedicados al desarrollo del sistema <strong>HannaSnack</strong>. 
+            Nuestro objetivo es aplicar nuestros conocimientos en análisis y programación para crear soluciones útiles, funcionales y atractivas.
+        </p>
+    </section>
+
+    <!-- Tarjetas del equipo -->
+    <div class="row justify-content-center g-4">
+
+        <!-- Tarjeta individual -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card h-100 text-center border-0 shadow-lg position-relative overflow-hidden">
+                <div class="card-img-wrapper position-relative">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" 
+                         class="card-img-top rounded-circle p-4 bg-warning mx-auto mt-3" alt="Analista"
+                         style="width: 120px; height: 120px; object-fit: cover;">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-warning">HUINCHO CHAVEZ, Jhon Mayco</h5>
+                    <p class="text-muted mb-2">Analista de Sistemas</p>
+                    <p class="small text-secondary">
+                        Encargado del análisis funcional, levantamiento de requerimientos y diseño del flujo del sistema.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card h-100 text-center border-0 shadow-lg position-relative overflow-hidden">
+                <img src="https://cdn-icons-png.flaticon.com/512/1999/1999625.png" 
+                     class="card-img-top rounded-circle p-4 bg-warning mx-auto mt-3" alt="Estudiante 1"
+                     style="width: 120px; height: 120px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-warning">PEÑA FERNANDEZ, Junior</h5>
+                    <p class="text-muted mb-2">Programador</p>
+                    <p class="small text-secondary">
+                        Participa en el desarrollo del backend, conexión a base de datos y lógica del sistema.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card h-100 text-center border-0 shadow-lg position-relative overflow-hidden">
+                <img src="https://cdn-icons-png.flaticon.com/512/2102/2102647.png" 
+                     class="card-img-top rounded-circle p-4 bg-warning mx-auto mt-3" alt="Estudiante 2"
+                     style="width: 120px; height: 120px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-warning">SEMINARIO CABANILLAS, Raphael German</h5>
+                    <p class="text-muted mb-2">Programador</p>
+                    <p class="small text-secondary">
+                        Encargado del desarrollo del frontend, interfaces gráficas y vistas con Thymeleaf.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card h-100 text-center border-0 shadow-lg position-relative overflow-hidden">
+                <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" 
+                     class="card-img-top rounded-circle p-4 bg-warning mx-auto mt-3" alt="Estudiante 3"
+                     style="width: 120px; height: 120px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-warning">BECERRA VILOCHE, Muhamid</h5>
+                    <p class="text-muted mb-2">Programador</p>
+                    <p class="small text-secondary">
+                        Colabora en el desarrollo integral del sistema, pruebas y optimización del código.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

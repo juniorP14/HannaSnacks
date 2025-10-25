@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="fragments/head :: head"></div>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container my-5">
+
+    <!-- Bienvenida -->
+    <section class="text-center mb-5">
+        <h1 class="display-4 fw-bold">¡Bienvenido a ANA SNACKS!</h1>
+        <p class="lead text-muted">Disfruta de los auténticos snacks peruanos, llenos de sabor y tradición.</p>
+    </section>
+
+    <!-- Tres imágenes destacadas -->
+    <section class="row text-center g-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded h-100">
+                <img src="https://i.pinimg.com/736x/b0/b1/d1/b0b1d1366531b007df7ea92fa1ab8298.jpg" 
+                     class="card-img-top img-fluid rounded" 
+                     alt="Snack 1" 
+                     style="height:600px; object-fit:contain; background-color:#f8f9fa;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Snack Delicioso 1</h5>
+                    <p class="card-text text-muted mb-0">Crujiente y sabroso, perfecto para cualquier momento.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded h-100">
+                <img src="https://i.pinimg.com/736x/cc/80/0a/cc800add431108e68ff5bf6223d50f35.jpg" 
+                     class="card-img-top img-fluid rounded" 
+                     alt="Snack 2" 
+                     style="height:600px; object-fit:contain; background-color:#f8f9fa;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Snack Delicioso 2</h5>
+                    <p class="card-text text-muted mb-0">Sabor auténtico, ideal para disfrutar en familia.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded h-100">
+                <img src="https://i.pinimg.com/736x/dd/46/d7/dd46d7a3cdfbfa58932de132391c848e.jpg" 
+                     class="card-img-top img-fluid rounded" 
+                     alt="Snack 3" 
+                     style="height:600px; object-fit:contain; background-color:#f8f9fa;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Snack Delicioso 3</h5>
+                    <p class="card-text text-muted mb-0">Ligero y crujiente, perfecto para cualquier ocasión.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

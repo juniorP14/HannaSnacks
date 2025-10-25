@@ -1,0 +1,107 @@
+<header xmlns:th="http://www.thymeleaf.org" class="bg-dark text-light py-3 shadow-sm">
+    <div class="container d-flex justify-content-between align-items-center">
+        <!-- Nombre de la empresa -->
+        <h1 class="fw-bold text-warning mb-0"><i class="bi bi-shop"></i> ANA SNACKS</h1>
+
+        <!-- Barra de navegación -->
+        <nav>
+            <ul class="nav">
+                <!-- Inicio -->
+                <li class="nav-item">
+                    <a class="nav-link text-light fw-semibold" th:href="@{/aplicacion/index}">
+                        <i class="bi bi-house-door-fill"></i> Inicio
+                    </a>
+                </li>
+
+                <!-- Tienda -->
+                <li class="nav-item">
+                    <a class="nav-link text-light fw-semibold" th:href="@{/cliente/seleccionarProducto}">
+                        <i class="bi bi-basket-fill"></i> Tienda
+                    </a>
+                </li>
+
+                <!-- Solo si NO hay usuario en sesión -->
+                <li class="nav-item" th:if="${session.usuario == null}">
+                    <a class="nav-link text-light fw-semibold" th:href="@{/aplicacion/iniciarSession}">
+                        <i class="bi bi-box-arrow-in-right"></i> Iniciar sesión
+                    </a>
+                </li>
+                <li class="nav-item" th:if="${session.usuario == null}">
+                    <a class="nav-link text-light fw-semibold" th:href="@{/aplicacion/registroSession}">
+                        <i class="bi bi-person-plus-fill"></i> Registro
+                    </a>
+                </li>
+
+                <!-- Solo si hay usuario en sesión -->
+                <li class="nav-item dropdown" th:if="${session.usuario != null}">
+                    <a class="nav-link dropdown-toggle text-light fw-semibold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle"></i> <span th:text="${session.usuario.username}">Usuario</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+
+                        <!-- Botón Ver carrito resaltado -->
+                        <li>
+                            <a class="dropdown-item btn btn-warning text-dark mb-2 d-flex align-items-center" th:href="@{/cliente/modificarPedido}">
+                                <i class="bi bi-cart-fill me-2"></i> Ver carrito
+                            </a>
+                        </li>
+
+                        <!-- Barra debajo de la opción de pedidos confirmados -->
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" th:href="@{/cliente/listarMisPedidosConfirmados}">
+                                <i class="bi bi-list-check me-2"></i> Ver mi lista de pedidos confirmados
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider my-2"></li>
+
+                        <!-- Opciones de administrador / almacén -->
+                        <li th:if="${session.usuario.rol == 'Administrador' or session.usuario.rol == 'OP_Almacen'}">
+                            <a class="dropdown-item d-flex align-items-center" th:href="@{/almacen/listarProducto}">
+                                <i class="bi bi-archive-fill me-2"></i> Panel de almacén
+                            </a>
+                        </li>
+                        
+
+                        <!-- Opciones de ventas -->
+                        <li th:if="${session.usuario.rol == 'Administrador' or session.usuario.rol == 'OP_Ventas'}">
+                            <a class="dropdown-item d-flex align-items-center" th:href="@{/ventas/listarPedidoPendiente}">
+                                <i class="bi bi-hourglass-split me-2"></i> Listar pedidos: Pendientes
+                            </a>
+                        </li>
+
+                        <!-- Opciones de contabilidad -->
+                        <li th:if="${session.usuario.rol == 'Administrador' or session.usuario.rol == 'OP_Contabilidad'}">
+                            <a class="dropdown-item d-flex align-items-center" th:href="@{/contabilidad/listarPedidosPagoEnRevision}">
+                                <i class="bi bi-currency-dollar me-2"></i> Listar pedidos: Pago en revisión
+                            </a>
+                        </li>
+                        
+                        <li th:if="${session.usuario.rol == 'Administrador' or session.usuario.rol == 'OP_Almacen'}">
+                            <a class="dropdown-item d-flex align-items-center" th:href="@{/almacen/listarPedidosPagados}">
+                                <i class="bi bi-check2-circle me-2"></i> Listar pedidos: Pagados
+                            </a>
+                        </li>
+                        
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+                            <form th:action="@{/aplicacion/cerrarSession}" method="post">
+                                <button type="submit" class="dropdown-item d-flex align-items-center">
+                                    <i class="bi bi-box-arrow-right me-2"></i> Cerrar sesión
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Nosotros -->
+                <li class="nav-item">
+                    <a class="nav-link text-light fw-semibold" th:href="@{/aplicacion/nosotros}">
+                        <i class="bi bi-info-circle-fill"></i> Nosotros
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>

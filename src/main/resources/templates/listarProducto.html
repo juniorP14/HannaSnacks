@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="fragments/head :: head"></div>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">Productos Registrados</h1>
+        <a th:href="@{/almacen/registrarProducto}" class="btn btn-primary btn-lg">
+            <i class="bi bi-plus-circle"></i> Nuevo Producto
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Precio (S/)</th>
+                    <th>Stock</th>
+                    <th>Estado</th>
+                    <th>Imagen</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="producto : ${productos}">
+                    <td th:text="${producto.idProducto}"></td>
+                    <td th:text="${producto.nombre}"></td>
+                    <td th:text="${#numbers.formatDecimal(producto.precio, 1, 'COMMA', 2, 'POINT')}"></td>
+                    <td th:text="${producto.stock}"></td>
+                    <td>
+    <span th:text="${producto.estado} ? 'Activo' : 'Inactivo'"
+          th:classappend="${producto.estado} ? ' text-success fw-bold' : ' text-danger fw-bold'"></span>
+</td>
+
+                    <td>
+                        <img th:if="${producto.imagenUrl}" th:src="${producto.imagenUrl}" 
+                             alt="Imagen" class="img-thumbnail" style="width: 80px; height: 80px; object-fit: cover;">
+                        <span th:if="${producto.imagenUrl == null}">Sin imagen</span>
+                    </td>
+                    <td>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a th:href="@{'/almacen/editarProducto/' + ${producto.idProducto}}" 
+                               class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil-square"></i> Editar
+                            </a>
+                            <a th:href="@{'/almacen/cambiarEstadoProducto/' + ${producto.idProducto}}" 
+                               class="btn btn-secondary btn-sm">
+                                <i class="bi bi-arrow-repeat"></i> Estado
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${#lists.isEmpty(productos)}" class="alert alert-info text-center mt-4">
+        No hay productos registrados aún.
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

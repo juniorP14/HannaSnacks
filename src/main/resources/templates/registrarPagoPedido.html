@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="fragments/head :: head"></div>
+<body>
+
+<!-- Header -->
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Registrar Pago del Pedido #<span th:text="${pedido.idPedido}"></span></h2>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            Información del pedido
+        </div>
+        <div class="card-body">
+            <p><strong>Fecha:</strong> <span th:text="${pedido.fechaEmision}"></span></p>
+            <p><strong>Usuario:</strong> <span th:text="${pedido.usuario.username}"></span></p>
+            <p><strong>Estado:</strong> <span th:text="${pedido.estado}"></span></p>
+        </div>
+    </div>
+
+    <h4>Detalle de productos</h4>
+    <table class="table table-bordered table-striped mb-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="detalle : ${pedido.detallePedidos}">
+                <td th:text="${detalle.producto.nombre}"></td>
+                <td th:text="${#numbers.formatDecimal(detalle.producto.precio, 1, 'COMMA', 2, 'POINT')}"></td>
+                <td th:text="${detalle.cantidad}"></td>
+                <td th:text="${#numbers.formatDecimal(detalle.producto.precio * detalle.cantidad, 1, 'COMMA', 2, 'POINT')}"></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="3" class="text-end">Total:</th>
+                <th th:text="${#numbers.formatDecimal(totalPedido, 1, 'COMMA', 2, 'POINT')}"></th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <!-- Formulario para registrar pago -->
+    <form th:action="@{/cliente/registrarPagoPedido}" th:object="${pagoPedido}" method="post">
+        <input type="hidden" name="idPedido" th:value="${pedido.idPedido}" />
+
+        <div class="mb-3">
+            <label for="monto" class="form-label">Monto a pagar</label>
+            <input type="number" step="0.01" th:field="*{monto}" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="tipoPagoPedido" class="form-label">Tipo de Pago</label>
+            <select name="idTipoPago" th:field="*{tipoPagoPedido.idTipoPago}" class="form-select" required>
+                <option th:each="tipo : ${tipopPagoPedido}" th:value="${tipo.idTipoPago}"
+                        th:text="${tipo.denominacion}"></option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">Registrar Pago</button>
+        <a th:href="@{/cliente/listarMisPedidosConfirmados}" class="btn btn-secondary ms-2">Volver</a>
+    </form>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

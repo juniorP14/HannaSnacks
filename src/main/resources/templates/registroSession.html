@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="fragments/head :: head"></div>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm rounded p-4 my-5">
+                <h2 class="text-center mb-4 fw-bold">Registro de usuario</h2>
+                <form th:action="@{/aplicacion/registroSession}" th:object="${usuario}" method="post">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nombre</label>
+                        <input type="text" th:field="*{nombre}" class="form-control" placeholder="Ingrese su nombre" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Apellido</label>
+                        <input type="text" th:field="*{apellido}" class="form-control" placeholder="Ingrese su apellido" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Usuario</label>
+                        <input type="text" th:field="*{username}" class="form-control" placeholder="Ingrese un nombre de usuario" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Contraseña</label>
+                        <input type="password" th:field="*{password}" class="form-control" placeholder="Ingrese una contraseña" required>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="bi bi-check-circle"></i> Registrarse
+                        </button>
+                        <a th:href="@{/aplicacion/iniciarSession}" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-arrow-left"></i> Volver
+                        </a>
+                    </div>
+
+                    <p class="text-center text-muted mt-3 mb-0">
+                        ¿Ya tienes cuenta? <a th:href="@{/aplicacion/iniciarSession}" class="text-decoration-none">Inicia sesión</a>
+                    </p>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

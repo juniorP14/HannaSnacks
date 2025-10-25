@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="fragments/head :: head"></div>
+<body>
+
+<!-- Header -->
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Mis pedidos confirmados</h2>
+
+    <!-- Mensajes -->
+    <div th:if="${mensajeExito}" class="alert alert-success" th:text="${mensajeExito}"></div>
+    <div th:if="${mensajeError}" class="alert alert-danger" th:text="${mensajeError}"></div>
+
+    <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="pedido : ${pedidos}">
+            <td th:text="${pedido.idPedido}"></td>
+            <td th:text="${pedido.fechaEmision}"></td>
+            <td th:text="${#numbers.formatDecimal(totales[pedido.idPedido], 1, 'COMMA', 2, 'POINT')}"></td>
+            <td th:text="${pedido.estado}"></td>
+            <td>
+                <a th:href="@{/cliente/registrarPagoPedido/{idPedido}(idPedido=${pedido.idPedido})}" 
+                   class="btn btn-primary btn-sm">Registrar Pago</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<div th:if="${#lists.isEmpty(pedidos)}" class="alert alert-info">
+        No hay pedidos pendientes por el momento.
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

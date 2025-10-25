@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="fragments/head :: head"></div>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Usuarios Registrados</h1>
+
+    <div class="text-end mb-3">
+        <a th:href="@{/administracion/registrarUsuario}" class="btn btn-primary">
+            <i class="bi bi-person-plus"></i> Nuevo Usuario
+        </a>
+    </div>
+
+    <table class="table table-hover table-bordered text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Usuario</th>
+                <th>Rol</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="usuario : ${usuarios}">
+                <td th:text="${usuario.idUsuario}">1</td>
+                <td th:text="${usuario.nombre}">Juan</td>
+                <td th:text="${usuario.apellido}">Pérez</td>
+                <td th:text="${usuario.username}">juanp</td>
+                <td th:text="${usuario.rol}">Administrador</td>
+                <td>
+                    <a th:href="@{'/administracion/editarUsuario/' + ${usuario.idUsuario}}" 
+                       class="btn btn-warning btn-sm">
+                        <i class="bi bi-pencil-square"></i> Editar
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
